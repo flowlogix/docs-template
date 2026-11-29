@@ -16,6 +16,8 @@ Header set Cache-Control "max-age=2628000, public"
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Renamed pages
+    RewriteRule ^starter-cli(\.html)?$ /jstarter-cli [R=301,L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^([a-zA-Z0-9_-]+)$ $1.html [L]
