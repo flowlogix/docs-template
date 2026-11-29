@@ -185,16 +185,14 @@ report. The project only needs to say which packages are its own:
 </build>
 ```
 
-Run locally against Payara/GlassFish:
+To run locally against Payara/GlassFish, the server has to be set up for JaCoCo once, with the script in
+https://docs.flowlogix.com/base-pom#_configuring_jacoco_code_coverage. It changes the user's server, so
+point them to it rather than running it. It needs `groovy` on the PATH. Then:
 
 ```shell
-curl -sSL https://raw.githubusercontent.com/flowlogix/base-pom/main/scripts/jacoco-init.sh | bash -p   # once
 ./mvnw verify -Dmaven.build.cache.enabled=false -Pserver-local,coverage
 ./mvnw -N -Pcoverage initialize jacoco:dump jacoco:merge jacoco:report -DjacocoPort=14948
 ```
-
-Piping a remote script into bash changes the user's server setup, so show the command and let the
-user decide rather than running it unasked. The script also needs `groovy` on the PATH.
 
 ## Dependency chains (depchain) and the BOM
 
