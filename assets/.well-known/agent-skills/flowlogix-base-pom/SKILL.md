@@ -2,7 +2,7 @@
 name: flowlogix-base-pom
 description: Configures, upgrades and troubleshoots Maven builds that let a parent POM carry the build — compiler, tests, code coverage, checkstyle and release configuration — so the project's own pom.xml stays small, using the general-purpose base-pom family of parent POMs (com.flowlogix base-pom and infra-pom for any Java project, payara-pom and glassfish-pom for Jakarta EE servers, quarkus-pom for Quarkus) and com.flowlogix.depchain dependency chains. Covers overriding properties, activating profiles such as server-local, server-docker, native and coverage, JaCoCo coverage, Arquillian and Testcontainers integration tests, server:dev, updating versions, and adopting the parent in an existing project. Use this skill whenever a pom.xml has a com.flowlogix parent, the user wants to move a Java project's build configuration into a shared parent POM, or mentions base-pom, infra-pom, payara-pom, glassfish-pom, quarkus-pom, depchain or server:dev. For anyone's projects, not only Flow Logix's.
 license: Apache-2.0
-compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs the project's Maven wrapper or Maven, network access to Maven Central, and a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
+compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs the project's Maven wrapper or Maven, network access to Maven Central, and a JDK at or above the parent POM's maven.compiler.release. Newer ones, such as 27, are fine.
 metadata:
   source: https://github.com/flowlogix/skills/tree/main/plugins/jstarter/skills/flowlogix-base-pom
 ---
@@ -144,8 +144,12 @@ The complete tables are on https://docs.flowlogix.com/base-pom#section-variables
 - First `verify` with a server POM downloads the server into `target/dependency`, so it is slow
   once and quick after.
 - The server runs on the build's JDK, which must be in `server.jdk.range` (17 up to and including 25
-  as of parent 153). On a newer one the enforcer stops the build, so use `-Pserver-local` or
-  `-Pserver-docker`, or an older JDK.
+  as of parent 154). On a newer one, such as 27, the enforcer stops every build, even `test`. Keep the
+  user's JDK, rather than looking for an older one. With a server that is already installed and running,
+  use `-Pserver-local` (the tests deploy to it, so tell the user first). Otherwise use `-Pserver-docker`,
+  for Payara with `-Dserver.imageName=flowlogix/payara-full`, which has JDK 27. With neither, use `-DskipITs`
+  and say that the integration tests were not run. Either server needs a JDK at or above
+  `maven.compiler.release`: GlassFish's image has 21.
 - `base-pom`, `infra-pom` and `quarkus-pom` bring no Arquillian container, so Arquillian tests fail
   there until the project adds one. The starter generates its `StarterIT` only with the server POMs.
 
