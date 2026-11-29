@@ -13,7 +13,7 @@
             "type": "archive",
             "description": "Scaffolds a new Java project built with Maven \u2014 a library, a command line tool, a REST service or a web app \u2014 with the Maven wrapper, unit and integration tests, code coverage, checkstyle and Dependabot already set up, using JStarter (the start.flowlogix.com generator, the jstarter CLI or the com.flowlogix.archetypes:starter Maven archetype). It specializes in Jakarta EE and Quarkus \u2014 Payara, GlassFish or Quarkus, with options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests \u2014 but is not limited to them, and the result is a standard project for any company or product. Use this skill whenever the user wants to scaffold, generate or bootstrap a new Java or Maven project, mentions JStarter, jstarter, start.flowlogix.com or the starter archetype, or describes an app and asks which starter options fit it.",
             "url": "/.well-known/agent-skills/flowlogix-new-project.zip",
-            "digest": "sha256:92664fe516ea62a9be23948ff5c63e96e8ab97d28a00275a1bca2e40568429e2"
+            "digest": "sha256:2929cfaf94597fbb3dabadf316643b1cd4fafec1315e091606144aa5d10dd326"
         }
     ]
 }
