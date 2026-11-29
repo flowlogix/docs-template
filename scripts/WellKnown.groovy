@@ -16,7 +16,9 @@ import module java.base
 
 def out = new File(args.length > 1 ? args[1] : 'assets/.well-known/agent-skills')
 out.deleteDir()
-def skills = new File(args[0], 'skills').listFiles().findAll { new File(it, 'SKILL.md').exists() }.sort().collect { skill ->
+def skills = new File(args[0], 'plugins').listFiles()
+        .collectMany { new File(it, 'skills').listFiles()?.toList() ?: [] }
+        .findAll { new File(it, 'SKILL.md').exists() }.sort { it.name }.collect { skill ->
     def files = []
     skill.traverse(type: groovy.io.FileType.FILES, excludeNameFilter: ~/\..*/) { files << it }
     files = files.findAll { !skill.toPath().relativize(it.toPath()).startsWith('evals') }.sort()

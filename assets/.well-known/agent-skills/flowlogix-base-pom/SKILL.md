@@ -4,7 +4,7 @@ description: Configures, upgrades and troubleshoots Maven builds that let a pare
 license: Apache-2.0
 compatibility: Works with any agent that supports Agent Skills and can run shell commands. Needs the project's Maven wrapper or Maven, network access to Maven Central, and a JDK at least the parent POM's maven.compiler.release (25 as of 2026-10).
 metadata:
-  source: https://github.com/flowlogix/skills/tree/main/skills/flowlogix-base-pom
+  source: https://github.com/flowlogix/skills/tree/main/plugins/jstarter/skills/flowlogix-base-pom
 ---
 
 # Maven parent POMs (base-pom)
