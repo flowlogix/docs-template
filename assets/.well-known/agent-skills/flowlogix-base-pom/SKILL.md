@@ -86,8 +86,8 @@ current one instead of copying a number:
 
 - a generated project already has it
 - a project that already uses one of these parents: `./mvnw versions:update-parent` (see "Updating versions")
-- adopting the parent: ask Maven Central for the latest release,
-  `curl -s https://repo.maven.apache.org/maven2/com/flowlogix/base-pom/maven-metadata.xml | grep -o '<release>[^<]*'`.
+- adopting the parent: the `<release>` in
+  https://repo.maven.apache.org/maven2/com/flowlogix/base-pom/maven-metadata.xml on Maven Central
 
 ## Properties worth knowing
 

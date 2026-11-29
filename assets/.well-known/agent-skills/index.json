@@ -6,14 +6,14 @@
             "type": "skill-md",
             "description": "Configures, upgrades and troubleshoots Maven builds that let a parent POM carry the build \u2014 compiler, tests, code coverage, checkstyle and release configuration \u2014 so the project's own pom.xml stays small, using the general-purpose base-pom family of parent POMs (com.flowlogix base-pom and infra-pom for any Java project, payara-pom and glassfish-pom for Jakarta EE servers, quarkus-pom for Quarkus) and com.flowlogix.depchain dependency chains. Covers overriding properties, activating profiles such as server-local, server-docker, native and coverage, JaCoCo coverage, Arquillian and Testcontainers integration tests, server:dev, updating versions, and adopting the parent in an existing project. Use this skill whenever a pom.xml has a com.flowlogix parent, the user wants to move a Java project's build configuration into a shared parent POM, or mentions base-pom, infra-pom, payara-pom, glassfish-pom, quarkus-pom, depchain or server:dev. For anyone's projects, not only Flow Logix's.",
             "url": "/.well-known/agent-skills/flowlogix-base-pom/SKILL.md",
-            "digest": "sha256:1c4095a13666dcf2dfe601080c80edb89d9fe7ce49ad61bc5d3b97c0e264085d"
+            "digest": "sha256:850b7ce41fb6760266c434cc7a4cb15dade7d85a88f7ca40aa33279580f20270"
         },
         {
             "name": "flowlogix-new-project",
             "type": "archive",
             "description": "Scaffolds a new Java project built with Maven \u2014 a library, a command line tool, a REST service or a web app \u2014 with the Maven wrapper, unit and integration tests, code coverage, checkstyle and Dependabot already set up, using JStarter (the start.flowlogix.com generator, the jstarter CLI or the com.flowlogix.archetypes:starter Maven archetype). It specializes in Jakarta EE and Quarkus \u2014 Payara, GlassFish or Quarkus, with options such as Shiro, OmniFaces, PrimeFaces, a JPA lazy data model and Arquillian tests \u2014 but is not limited to them, and the result is a standard project for any company or product. Use this skill whenever the user wants to scaffold, generate or bootstrap a new Java or Maven project, mentions JStarter, jstarter, start.flowlogix.com or the starter archetype, or describes an app and asks which starter options fit it.",
             "url": "/.well-known/agent-skills/flowlogix-new-project.zip",
-            "digest": "sha256:a71195b68dc010027c30deb2bf28671b4bb4f109a7c64e28ae77922a2008faf6"
+            "digest": "sha256:a761927eb36b3092b2ecabf546e4ab52e7e39d3beefafa826d2a19e5452136a2"
         }
     ]
 }
