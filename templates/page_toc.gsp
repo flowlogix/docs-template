@@ -1,23 +1,25 @@
 <!doctype html>
-<html>
+<html lang="en">
 <%include "header.gsp"%>
-<header>
-    <%include "menu.gsp"%>
-</header>
-<body class="td-section">
-<div class="container-fluid td-outer">
-    <div class="td-main">
-        <div class="row flex-xl-nowrap">
-            <div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
-                <div class="td-sidebar__inner" id="td-sidebar-menu" >
-                    <%include "toc_left.gsp"%>
-                </div>
-            </div>
-            <main class="col-12 col-md-9 col-xl-10 pl-md-5" role="main">
-                <%include "main.gsp"%>
-            </main>
-        </div>
-    </div>
-    <%include "footer.gsp"%>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<%include "menu.gsp"%>
+<div class="layout">
+    <aside class="layout__nav">
+        <%include "nav.gsp"%>
+    </aside>
+    <main class="layout__main" id="content">
+        <%include "main.gsp"%>
+    </main>
+    <aside class="layout__toc">
+<% if (content.fl.toc) { %>
+        <nav class="page-toc" aria-label="On this page">
+            <p class="page-toc__title">On this page</p>
+            ${content.fl.toc}
+        </nav>
+<% } %>
+    </aside>
+</div>
+<%include "footer.gsp"%>
 </body>
 </html>

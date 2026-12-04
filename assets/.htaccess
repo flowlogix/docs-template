@@ -1,4 +1,4 @@
-DirectoryIndex index.html flowlogix.html
+DirectoryIndex index.html
 
 <filesMatch ".(css|jpg|jp2|jpeg|png|gif|js|ico|woff|woff2)$">
 Header set Cache-Control "max-age=2628000, public"
@@ -18,6 +18,9 @@ Header set Cache-Control "max-age=2628000, public"
     RewriteEngine On
     # Renamed pages
     RewriteRule ^starter-cli(\.html)?$ /jstarter-cli [R=301,L]
+    # The single-page Jakarta EE Components guide was split into several pages.
+    # The fragment is kept by the browser, and the home page forwards old #section-* links
+    RewriteRule ^flowlogix(\.html)?$ / [R=301,L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^([a-zA-Z0-9_-]+)$ $1.html [L]
