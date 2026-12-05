@@ -30,6 +30,8 @@
         footer  : asList(config.site_footer).collect { [label: config["site_footer_${it}_label"], href: hrefOf(config["site_footer_${it}_url"])] },
     ]
     def pageTitle = (content.title && content.title != config.site_title) ? "${content.title} | ${config.site_title}" : config.site_title
+    // Absolute, extension-less URL, same as in sitemap.ftl; site.host has no trailing slash
+    def canonicalUrl = "${config.site_host}/${pageName.replaceAll(/(^|\/)index$/, '$1')}"
 %><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,6 +40,15 @@
   <meta name="description" content="${content.description ?: config.site_description}">
   <% if (content.keywords) { %><meta name="keywords" content="${content.keywords}"><% } %>
   <title>${pageTitle}</title>
+  <link rel="canonical" href="${canonicalUrl}">
+
+  <meta property="og:type" content="${pageName == 'index' ? 'website' : 'article'}">
+  <meta property="og:site_name" content="${config.site_title}">
+  <meta property="og:title" content="${content.title ?: config.site_title}">
+  <meta property="og:description" content="${content.description ?: config.site_description}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:image" content="${config.site_host}/android-icon-192x192.png">
+  <meta name="twitter:card" content="summary">
 
   <link rel="stylesheet" href="${root}css/site.css?v=${content.fl.v}">
   <link rel="stylesheet" data-scheme="light" media="(prefers-color-scheme: light)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css">
