@@ -30,8 +30,12 @@
         footer  : asList(config.site_footer).collect { [label: config["site_footer_${it}_label"], href: hrefOf(config["site_footer_${it}_url"])] },
     ]
     def pageTitle = (content.title && content.title != config.site_title) ? "${content.title} | ${config.site_title}" : config.site_title
-    // Absolute, extension-less URL, same as in sitemap.ftl; site.host has no trailing slash
-    def canonicalUrl = "${config.site_host}/${pageName.replaceAll(/(^|\/)index$/, '$1')}"
+    // Absolute, extension-less URL, same as in sitemap.ftl; site.canonical.host has no trailing slash
+    // Production host, not site.host, so local jbake serving is unaffected; fail the build if it is missing
+    if (!config.site_canonical_host) {
+        throw new IllegalStateException('Set site.canonical.host in jbake.properties, e.g. site.canonical.host=https://docs.flowlogix.com')
+    }
+    def canonicalUrl = "${config.site_canonical_host}/${pageName.replaceAll(/(^|\/)index$/, '$1')}"
 %><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +51,7 @@
   <meta property="og:title" content="${content.title ?: config.site_title}">
   <meta property="og:description" content="${content.description ?: config.site_description}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${config.site_host}/android-icon-192x192.png">
+  <meta property="og:image" content="${config.site_canonical_host}/android-icon-192x192.png">
   <meta name="twitter:card" content="summary">
 
   <link rel="stylesheet" href="${root}css/site.css?v=${content.fl.v}">

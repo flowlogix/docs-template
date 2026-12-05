@@ -16,4 +16,4 @@ User-agent: AdsBot-Google
 Allow: /
 
 # Point search engines to your sitemap for better discovery
-Sitemap: /sitemap.xml
+Sitemap: https://docs.flowlogix.com/sitemap.xml
