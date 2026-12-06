@@ -78,4 +78,24 @@
     };
     try { applyTheme(localStorage.getItem('theme')); } catch (e) { /* storage unavailable: stay on auto */ }
   </script>
-</head>
+<%
+    // schema.org Person markup on the page named by site.person.page (an "About" page), built from site.person.* in jbake.properties
+    if (config.site_person_page && pageName == config.site_person_page) {
+        def personId = "${canonicalUrl}#person"
+        def org = config.site_person_org_name ? ([
+            '@type': 'Organization', name: config.site_person_org_name, url: config.site_person_org_url,
+            sameAs : asList(config.site_person_org_sameAs),
+        ] + (config.site_person_org_founder == 'true' ? [founder: ['@id': personId]] : [:])).findAll { k, v -> v } : null
+        def member = config.site_person_memberOf_name ? [
+            '@type': 'Organization', name: config.site_person_memberOf_name, url: config.site_person_memberOf_url] : null
+        def person = [
+            '@type'      : 'Person', '@id': personId, url: canonicalUrl,
+            name         : config.site_person_name, alternateName: config.site_person_alternateName,
+            jobTitle     : config.site_person_jobTitle, description: config.site_person_description,
+            worksFor     : org, memberOf: member,
+            knowsAbout   : asList(config.site_person_knowsAbout), sameAs: asList(config.site_person_sameAs),
+        ].findAll { k, v -> v }
+        def ld = ['@context': 'https://schema.org', '@type': 'ProfilePage', url: canonicalUrl, mainEntity: person]
+        // "</" is escaped so a value can't close the script element
+%>  <script type="application/ld+json">${groovy.json.JsonOutput.toJson(ld).replace('</', '<\\/')}</script>
+<% } %></head>
