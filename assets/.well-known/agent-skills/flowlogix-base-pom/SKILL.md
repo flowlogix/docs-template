@@ -18,6 +18,7 @@ EE applications need to run and be tested on an application server, and `quarkus
 build.
 
 ## Contents
+- Running Maven: `./mvnw` or `mvnd`
 - Which situation is this?
 - Changing the build, in order of preference
 - Choosing a parent
@@ -25,12 +26,23 @@ build.
 - Properties worth knowing
 - Profiles
 - Integration tests and application servers
+- Dev mode (`server:dev`)
 - Quarkus
 - Code coverage (JaCoCo)
 - Dependency chains (depchain) and the BOM
 - Adopting the parent POM in an existing project
 - Updating versions
 - Things that trip people up
+
+## Running Maven: `./mvnw` or `mvnd`
+
+Before the first Maven command, check `command -v mvnd`. If `mvnd` (the Maven Daemon) is on PATH, ask the
+user once whether to use it, as it makes builds much faster. If it isn't, use `./mvnw` without asking.
+If they say yes, run `mvnd --raw-streams` wherever this skill says
+`./mvnw` (without `--raw-streams`, `help:evaluate` prints nothing). Exception: start an application server
+that should keep running with `./mvnw` (for example `./mvnw server:start`), because a server started by
+`mvnd` stops when that `mvnd` command is stopped. If the build rejects the Maven version `mvnd` bundles
+(`mvnd --version` shows it), use `./mvnw`.
 
 ## Which situation is this?
 
@@ -128,7 +140,7 @@ The complete tables are on https://docs.flowlogix.com/base-pom#section-variables
 | `-Dcheckstyle.skip` | activates `skip-checkstyle` |
 | `-Dnative` | activates `native`: build a native executable (`quarkus-pom`) |
 | `-Pmaven4-required` | require Maven 4 |
-| `-Dskinny.war` | activates `skinny-war`: WAR without `WEB-INF/lib` jars, for quick redeploys in development with the jars on the server. For WARs in an EAR use `ear.skinnyWars` |
+| `-Dskinny.war` | activates `skinny-war`: WAR without `WEB-INF/lib` jars, for quick redeploys in development with the jars on the server (`server:deps`, see Dev mode). For WARs in an EAR use `ear.skinnyWars` |
 | `-Pdocs`, `-Prelease-plugins`, release profiles | publishing, rarely needed in user projects |
 
 `-DskipITs` skips integration tests and, in the server POMs, also skips starting the server.
@@ -152,6 +164,28 @@ The complete tables are on https://docs.flowlogix.com/base-pom#section-variables
   `maven.compiler.release`: GlassFish's image has 21.
 - `base-pom`, `infra-pom` and `quarkus-pom` bring no Arquillian container, so Arquillian tests fail
   there until the project adds one. The starter generates its `StarterIT` only with the server POMs.
+
+## Dev mode (`server:dev`)
+
+With `payara-pom` or `glassfish-pom`, `./mvnw package server:dev` starts the server if it isn't running
+(the first time, it downloads it into `target/dependency`), deploys an exploded WAR, opens the browser and
+watches `src/main`. A change to a web resource (XHTML, CSS, JavaScript) reloads the page. A code change also
+recompiles, reloads the application and runs the unit tests. The page reloads by itself in Jakarta Faces
+applications that use `flowlogix-jee`. The goal runs until Ctrl+C, so start it in the background or let the
+user run it, rather than waiting on it. The server keeps running afterwards; `./mvnw server:stop` stops it.
+
+- A class from a dependency is missing on the server (`Class [...] not found` in the server log, or Weld's
+  `Not generating any bean definitions`): the project builds skinny WARs (`-Dskinny.war`, which a user's
+  `settings.xml` may set, for example in a `server-local` profile), and the server's `lib/warlibs` lacks the
+  jars or has old versions. Run `./mvnw package server:deps server:restart server:dev`. `server:deps`
+  replaces everything in `lib/warlibs`, which every application on that server shares, so tell the user
+  first. `lib/warlibs` is supported on Payara only.
+- To leave `lib/warlibs` alone, build a full WAR (without `-Dskinny.war`) and add `-Dserver.warlibs=false`.
+- An application the server says is already deployed isn't deployed again; add `-Dserver.force`.
+- A server started by `mvnd` stops when `mvnd server:dev` is stopped with Ctrl+C. A server started by `./mvnw`
+  keeps running, so start it with `./mvnw` (for example `./mvnw server:start`) when it should stay up.
+- Other goals: `server:deploy`, `undeploy`, `reload`, `start`, `stop`, `restart`, `info`, `deps`, `clean`.
+  Options and details: https://docs.flowlogix.com/dev-mode.
 
 ## Quarkus
 
@@ -270,6 +304,6 @@ Jenkins server, so other projects leave it blank.
 
 ## Sources
 
-Docs: https://docs.flowlogix.com/base-pom, https://docs.flowlogix.com/depchains.
-Code: github.com/flowlogix/base-pom, github.com/flowlogix/depchain. When a detail here disagrees
+Docs: https://docs.flowlogix.com/base-pom, https://docs.flowlogix.com/depchains, https://docs.flowlogix.com/dev-mode.
+Code: github.com/flowlogix/base-pom, github.com/flowlogix/depchain, github.com/flowlogix/container-deploy-plugin. When a detail here disagrees
 with those sources, the sources win.
