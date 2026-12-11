@@ -69,6 +69,19 @@ body {
 
 img { max-width: 100%; height: auto; }
 
+/* Images with light and dark variants: [role=logo-light] and [role=logo-dark], following the theme toggle */
+.logo-dark { display: none; }
+:root[data-theme="dark"] {
+    & .logo-light { display: none; }
+    & .logo-dark { display: revert; }
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        & .logo-light { display: none; }
+        & .logo-dark { display: revert; }
+    }
+}
+
 .skip-link {
     position: absolute; inset-block-start: 8px; inset-inline-start: -999px; z-index: 100;
     padding: 8px 12px; border-radius: var(--radius); background: var(--bg);
